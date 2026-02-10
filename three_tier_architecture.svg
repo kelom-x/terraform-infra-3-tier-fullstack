@@ -1,0 +1,78 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .box { fill: #ffffff; stroke: #2c3e50; stroke-width: 2; }
+      .domain { fill: #3498db; }
+      .lb { fill: #e74c3c; }
+      .ec2 { fill: #f39c12; }
+      .redis { fill: #e67e22; }
+      .pgbouncer { fill: #9b59b6; }
+      .rds { fill: #16a085; }
+      .text { font-family: Arial, sans-serif; font-size: 14px; fill: #2c3e50; text-anchor: middle; }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #7f8c8d; text-anchor: middle; }
+      .arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" class="text" style="font-size: 18px; font-weight: bold;">3-Tier Web Application Architecture</text>
+  
+  <!-- Domain -->
+  <rect x="320" y="60" width="160" height="60" rx="5" class="box domain"/>
+  <text x="400" y="85" class="text" style="fill: white; font-weight: bold;">Domain</text>
+  <text x="400" y="105" class="label" style="fill: white;">example.com</text>
+  
+  <!-- Load Balancer -->
+  <rect x="320" y="170" width="160" height="60" rx="5" class="box lb"/>
+  <text x="400" y="195" class="text" style="fill: white; font-weight: bold;">Load Balancer</text>
+  <text x="400" y="215" class="label" style="fill: white;">ALB/NLB</text>
+  
+  <!-- Web Server (EC2) -->
+  <rect x="320" y="280" width="160" height="60" rx="5" class="box ec2"/>
+  <text x="400" y="305" class="text" style="fill: white; font-weight: bold;">Web Server</text>
+  <text x="400" y="325" class="label" style="fill: white;">EC2 Instance</text>
+  
+  <!-- Redis -->
+  <rect x="100" y="420" width="140" height="60" rx="5" class="box redis"/>
+  <text x="170" y="445" class="text" style="fill: white; font-weight: bold;">Redis</text>
+  <text x="170" y="465" class="label" style="fill: white;">Cache Layer</text>
+  
+  <!-- PgBouncer -->
+  <rect x="330" y="420" width="140" height="60" rx="5" class="box pgbouncer"/>
+  <text x="400" y="445" class="text" style="fill: white; font-weight: bold;">PgBouncer</text>
+  <text x="400" y="465" class="label" style="fill: white;">Connection Pool</text>
+  
+  <!-- RDS Database -->
+  <rect x="330" y="520" width="140" height="60" rx="5" class="box rds"/>
+  <text x="400" y="545" class="text" style="fill: white; font-weight: bold;">RDS</text>
+  <text x="400" y="565" class="label" style="fill: white;">PostgreSQL</text>
+  
+  <!-- Arrows -->
+  <!-- Domain to Load Balancer -->
+  <path d="M 400 120 L 400 170" class="arrow"/>
+  
+  <!-- Load Balancer to Web Server -->
+  <path d="M 400 230 L 400 280" class="arrow"/>
+  
+  <!-- Web Server to Redis -->
+  <path d="M 320 310 L 240 420" class="arrow"/>
+  
+  <!-- Web Server to PgBouncer -->
+  <path d="M 400 340 L 400 420" class="arrow"/>
+  
+  <!-- PgBouncer to RDS -->
+  <path d="M 400 480 L 400 520" class="arrow"/>
+  
+  <!-- Layer Labels -->
+  <text x="50" y="95" class="label" style="font-weight: bold; text-anchor: start;">Presentation Layer</text>
+  <text x="50" y="310" class="label" style="font-weight: bold; text-anchor: start;">Application Layer</text>
+  <text x="50" y="450" class="label" style="font-weight: bold; text-anchor: start;">Data Layer</text>
+  
+  <!-- Layer dividers -->
+  <line x1="20" y1="150" x2="780" y2="150" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="20" y1="380" x2="780" y2="380" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="5,5"/>
+</svg>
